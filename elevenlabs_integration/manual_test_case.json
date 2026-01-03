@@ -1,0 +1,28 @@
+{
+  "name": "Manual Pizza Order Test",
+  "chat_history": [
+    {
+      "role": "user",
+      "message": "Hello, I'd like to order a pizza."
+    },
+    {
+      "role": "agent",
+      "message": "Sure, what kind of pizza would you like?"
+    },
+    {
+      "role": "user",
+      "message": "A large pepperoni please."
+    }
+  ],
+  "success_condition": "The agent confirms the large pepperoni pizza order.",
+  "success_examples": [
+    {
+      "response": "Got it, a large pepperoni pizza. Anything else?"
+    }
+  ],
+  "failure_examples": [
+    {
+      "response": "I cannot help with that."
+    }
+  ]
+}

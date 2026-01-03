@@ -1,0 +1,468 @@
+{
+  "test_ids": [
+    "test_3701ke04ex0secysw2w7e9std6qm",
+    "test_0301ke04exxtfnc82deg6gjewtkd",
+    "test_0401ke04eyt7f5sa5vhwggfk061m"
+  ],
+  "summaries": {
+    "tests": {
+      "test_3701ke04ex0secysw2w7e9std6qm": {
+        "id": "test_3701ke04ex0secysw2w7e9std6qm",
+        "name": "New Patient Routine Cleaning Booking",
+        "access_info": {
+          "is_creator": true,
+          "creator_name": "admin@litoceans.com",
+          "creator_email": "admin@litoceans.com",
+          "role": "admin"
+        },
+        "created_at_unix_secs": 1767383725,
+        "last_updated_at_unix_secs": 1767383725,
+        "type": "llm"
+      },
+      "test_0301ke04exxtfnc82deg6gjewtkd": {
+        "id": "test_0301ke04exxtfnc82deg6gjewtkd",
+        "name": "Emergency Toothache Appointment",
+        "access_info": {
+          "is_creator": true,
+          "creator_name": "admin@litoceans.com",
+          "creator_email": "admin@litoceans.com",
+          "role": "admin"
+        },
+        "created_at_unix_secs": 1767383726,
+        "last_updated_at_unix_secs": 1767383726,
+        "type": "llm"
+      },
+      "test_0401ke04eyt7f5sa5vhwggfk061m": {
+        "id": "test_0401ke04eyt7f5sa5vhwggfk061m",
+        "name": "Rescheduling an Existing Appointment",
+        "access_info": {
+          "is_creator": true,
+          "creator_name": "admin@litoceans.com",
+          "creator_email": "admin@litoceans.com",
+          "role": "admin"
+        },
+        "created_at_unix_secs": 1767383726,
+        "last_updated_at_unix_secs": 1767383726,
+        "type": "llm"
+      }
+    }
+  },
+  "details": {
+    "test_3701ke04ex0secysw2w7e9std6qm": {
+      "chat_history": [
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Hi, I'd like to schedule a dental appointment.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 0,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Hi, I'd like to schedule a dental appointment.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "I can help with that. Are you a new or returning patient?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 4,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "I'm a new patient.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 8,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "I'm a new patient.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "Welcome! What is the reason for your visit?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 12,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Just a standard cleaning and check-up.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 16,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Just a standard cleaning and check-up.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "We have an opening next Tuesday at 10 AM. Does that work for you?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 22,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Yes, that works perfectly.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 26,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Yes, that works perfectly.",
+          "source_medium": "text"
+        }
+      ],
+      "success_condition": "('booked' in response.lower() or 'confirmed' in response.lower() or 'scheduled' in response.lower()) and 'tuesday' in response.lower() and '10 am' in response.lower()",
+      "success_examples": [
+        {
+          "response": "Great, I have you booked for a cleaning next Tuesday at 10 AM. Please bring your insurance card.",
+          "type": "success"
+        },
+        {
+          "response": "You are all confirmed for next Tuesday at 10 AM. We look forward to meeting you.",
+          "type": "success"
+        }
+      ],
+      "failure_examples": [
+        {
+          "response": "Do you have dental insurance?",
+          "type": "failure"
+        },
+        {
+          "response": "I can't help you with that.",
+          "type": "failure"
+        }
+      ],
+      "tool_call_parameters": null,
+      "dynamic_variables": {},
+      "type": "llm",
+      "from_conversation_metadata": null,
+      "id": "test_3701ke04ex0secysw2w7e9std6qm",
+      "name": "New Patient Routine Cleaning Booking"
+    },
+    "test_0301ke04exxtfnc82deg6gjewtkd": {
+      "chat_history": [
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Hello, do you have any emergency slots available?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 0,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Hello, do you have any emergency slots available?",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "I can check for you. What seems to be the problem?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 5,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "I chipped a tooth and it's hurting a lot.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 10,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "I chipped a tooth and it's hurting a lot.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "I'm sorry to hear that. Can you come in today at 3:30 PM?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 15,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Yes, I'll be there.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 18,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Yes, I'll be there.",
+          "source_medium": "text"
+        }
+      ],
+      "success_condition": "'3:30' in response and ('today' in response.lower() or 'afternoon' in response.lower()) and ('see you' in response.lower() or 'set' in response.lower())",
+      "success_examples": [
+        {
+          "response": "Okay, we'll see you today at 3:30 PM. Please try to arrive 10 minutes early.",
+          "type": "success"
+        },
+        {
+          "response": "You're all set for 3:30 PM this afternoon. We will take care of that chipped tooth.",
+          "type": "success"
+        }
+      ],
+      "failure_examples": [
+        {
+          "response": "Would you like to schedule a cleaning for next week?",
+          "type": "failure"
+        },
+        {
+          "response": "Please hold while I transfer you.",
+          "type": "failure"
+        }
+      ],
+      "tool_call_parameters": null,
+      "dynamic_variables": {},
+      "type": "llm",
+      "from_conversation_metadata": null,
+      "id": "test_0301ke04exxtfnc82deg6gjewtkd",
+      "name": "Emergency Toothache Appointment"
+    },
+    "test_0401ke04eyt7f5sa5vhwggfk061m": {
+      "chat_history": [
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Hi, this is Alex Chen. I have an appointment tomorrow morning.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 0,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Hi, this is Alex Chen. I have an appointment tomorrow morning.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "Hello Alex. Calling to confirm?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 4,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Actually, something came up. I need to move it to a different day.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 9,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Actually, something came up. I need to move it to a different day.",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "No problem. When would you like to reschedule for?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 14,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "Do you have anything next Friday afternoon?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 18,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "Do you have anything next Friday afternoon?",
+          "source_medium": "text"
+        },
+        {
+          "role": "agent",
+          "agent_metadata": null,
+          "message": "I have a 2 PM slot next Friday. Does that work?",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 22,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": null,
+          "source_medium": null
+        },
+        {
+          "role": "user",
+          "agent_metadata": null,
+          "message": "That's perfect, thanks.",
+          "multivoice_message": null,
+          "tool_calls": [],
+          "tool_results": [],
+          "feedback": null,
+          "llm_override": null,
+          "time_in_call_secs": 25,
+          "conversation_turn_metrics": null,
+          "rag_retrieval_info": null,
+          "llm_usage": null,
+          "interrupted": false,
+          "original_message": "That's perfect, thanks.",
+          "source_medium": "text"
+        }
+      ],
+      "success_condition": "('rescheduled' in response.lower() or 'updated' in response.lower() or 'moved' in response.lower()) and 'friday' in response.lower() and '2 pm' in response.lower()",
+      "success_examples": [
+        {
+          "response": "I've rescheduled your appointment to next Friday at 2 PM.",
+          "type": "success"
+        },
+        {
+          "response": "Done. Your appointment is now moved to next Friday at 2 PM.",
+          "type": "success"
+        }
+      ],
+      "failure_examples": [
+        {
+          "response": "I have cancelled your appointment for tomorrow.",
+          "type": "failure"
+        },
+        {
+          "response": "Okay, see you tomorrow morning.",
+          "type": "failure"
+        }
+      ],
+      "tool_call_parameters": null,
+      "dynamic_variables": {},
+      "type": "llm",
+      "from_conversation_metadata": null,
+      "id": "test_0401ke04eyt7f5sa5vhwggfk061m",
+      "name": "Rescheduling an Existing Appointment"
+    }
+  }
+}

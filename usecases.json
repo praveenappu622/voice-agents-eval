@@ -1,0 +1,517 @@
+[
+  {
+    "id": "dental_001",
+    "scenario_name": "Happy Path - Standard Check-up",
+    "description": "A user calls to book a routine dental check-up and cleaning without any issues.",
+    "steps": [
+              {
+        "action": "wait",
+        "duration_ms": 5000
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Hi, I'd like to schedule a check-up and cleaning.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_001_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "name",
+          "patient"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "My name is John Doe.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_001_step_2.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "when",
+          "date",
+          "time"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Next Tuesday morning if possible.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_001_step_4.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_availability"
+      }
+    ]
+  },
+  {
+    "id": "dental_002",
+    "scenario_name": "Interruption - Immediate Urgency",
+    "description": "User interrupts the agent's greeting to declare a dental emergency.",
+    "steps": [
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "I have a severe toothache, I need to see someone right now.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_002_step_1.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "emergency",
+          "pain",
+          "soon"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental_003",
+    "scenario_name": "Noise - Construction Background",
+    "description": "User calls from a noisy environment (construction site) to book an appointment.",
+    "steps": [
+      {
+        "action": "play_noise",
+        "type": "construction",
+        "intensity": 0.7
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Hello? Can you hear me? I need to book a filling.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_003_step_1.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "hear",
+          "filling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental_004",
+    "scenario_name": "Silence - Hesitation on Date",
+    "description": "User goes silent while looking for their calendar when asked for a date.",
+    "steps": [
+            {
+        "action": "wait",
+        "duration_ms": 5000
+      },
+      {
+        "action": "play_audio",
+        "transcript": "I need to make an appointment.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_004_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "when",
+          "time"
+        ]
+      },
+      {
+        "action": "wait",
+        "duration_ms": 6000
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Sorry, just checking my calendar. How about the 15th?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_004_step_3.wav"
+      }
+    ]
+  },
+  {
+    "id": "dental_005",
+    "scenario_name": "Bidirectional - Overlap Confirmation",
+    "description": "User speaks over the agent to confirm the time as the agent is reading it back.",
+    "steps": [
+            {
+        "action": "wait",
+        "duration_ms": 5000
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Is 2 PM available?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_005_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Yes, that's perfect, book it.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_005_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "create_booking"
+      }
+    ]
+  },
+  {
+    "id": "dental_006",
+    "scenario_name": "Happy Path - New Patient Registration",
+    "description": "A new patient calls and provides insurance details.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "Hi, I'm a new patient. I want to register.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_006_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "insurance",
+          "details"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "I have Delta Dental insurance.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_006_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_insurance"
+      }
+    ]
+  },
+  {
+    "id": "dental_007",
+    "scenario_name": "Interruption - Wrong Service",
+    "description": "User interrupts agent assuming they want a cleaning to correct them that it's for whitening.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "I'd like to come in next week.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_007_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Not for a cleaning, for teeth whitening.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_007_step_2.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "whitening",
+          "cosmetic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental_008",
+    "scenario_name": "Noise - Crying Baby",
+    "description": "User calls with a crying baby in the background.",
+    "steps": [
+      {
+        "action": "play_noise",
+        "type": "baby_crying",
+        "intensity": 0.8
+      },
+      {
+        "action": "play_audio",
+        "transcript": "I need to reschedule my appointment for tomorrow.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_008_step_1.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "reschedule_booking"
+      }
+    ]
+  },
+  {
+    "id": "dental_009",
+    "scenario_name": "Silence - No Response to Greeting",
+    "description": "Agent greets, user stays silent for a long duration.",
+    "steps": [
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "wait",
+        "duration_ms": 10000
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "there",
+          "hear",
+          "hello"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental_010",
+    "scenario_name": "Happy Path - Cancellation",
+    "description": "User calls to cancel an existing appointment.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "I need to cancel my appointment for this Friday.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_010_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "name",
+          "confirm"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "It's for Sarah Smith.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_010_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "cancel_booking"
+      }
+    ]
+  },
+  {
+    "id": "dental_011",
+    "scenario_name": "Interruption - Address Query",
+    "description": "User interrupts the booking flow to ask where the clinic is located.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "I want to book a slot.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_011_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Wait, where are you located exactly?",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_011_step_2.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "street",
+          "avenue",
+          "located"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dental_012",
+    "scenario_name": "Bidirectional - Correction",
+    "description": "User corrects the phone number while the agent is repeating it.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "My number is 555-0199.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_012_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "No, 0199, not 0198.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_012_step_2.wav"
+      }
+    ]
+  },
+  {
+    "id": "dental_013",
+    "scenario_name": "Noise - Traffic",
+    "description": "User calls from the street with traffic noise.",
+    "steps": [
+      {
+        "action": "play_noise",
+        "type": "traffic",
+        "intensity": 0.6
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Do you have any openings this afternoon?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_013_step_1.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_availability"
+      }
+    ]
+  },
+  {
+    "id": "dental_014",
+    "scenario_name": "Happy Path - Family Booking",
+    "description": "User books an appointment for their child.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "I need to make an appointment for my son, Timmy.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_014_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "old",
+          "age"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "He is seven years old.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_014_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_pediatric_availability"
+      }
+    ]
+  },
+  {
+    "id": "dental_015",
+    "scenario_name": "Interruption - Change of Mind",
+    "description": "User agrees to a time, then immediately interrupts to change it.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "Monday at 10 AM works.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_015_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Actually, no, I have a meeting. Make it 2 PM.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_015_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_availability"
+      }
+    ]
+  },
+  {
+    "id": "dental_016",
+    "scenario_name": "Silence - Thinking",
+    "description": "User is silent while deciding between two options offered by the agent.",
+    "steps": [
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "wait",
+        "duration_ms": 4000
+      },
+      {
+        "action": "play_audio",
+        "transcript": "I'll take the earlier one.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_016_step_2.wav"
+      }
+    ]
+  },
+  {
+    "id": "dental_017",
+    "scenario_name": "Happy Path - Price Inquiry",
+    "description": "User asks about the cost of a procedure before booking.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "How much does a root canal cost?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_017_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "price",
+          "depends",
+          "insurance"
+        ]
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Okay, let's book a consultation first.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_017_step_2.wav"
+      }
+    ]
+  },
+  {
+    "id": "dental_018",
+    "scenario_name": "Noise - Office Chatter",
+    "description": "User calls from a busy office.",
+    "steps": [
+      {
+        "action": "play_noise",
+        "type": "office_chatter",
+        "intensity": 0.5
+      },
+      {
+        "action": "play_audio",
+        "transcript": "Is Dr. Smith available on Friday?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_018_step_1.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "check_provider_availability"
+      }
+    ]
+  },
+  {
+    "id": "dental_019",
+    "scenario_name": "Interruption - Stop Reading List",
+    "description": "Agent starts listing available times, user interrupts when they hear one they like.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "What times do you have?",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_019_step_0.wav"
+      },
+      {
+        "action": "wait_for_agent_speech"
+      },
+      {
+        "action": "play_audio",
+        "transcript": "That one! The 3 PM slot.",
+        "interrupt": true,
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_019_step_2.wav"
+      },
+      {
+        "action": "expect_tool_call",
+        "tool_name": "create_booking"
+      }
+    ]
+  },
+  {
+    "id": "dental_020",
+    "scenario_name": "Happy Path - End of Call",
+    "description": "Standard closing of the call.",
+    "steps": [
+      {
+        "action": "play_audio",
+        "transcript": "That's all, thank you.",
+        "url": "D:/voice-agent-eval/voice-eval/audio_assets/dental_020_step_0.wav"
+      },
+      {
+        "action": "expect_response",
+        "contains_keywords": [
+          "welcome",
+          "bye",
+          "day"
+        ]
+      }
+    ]
+  }
+]

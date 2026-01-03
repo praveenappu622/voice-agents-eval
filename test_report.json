@@ -1,0 +1,563 @@
+[
+  {
+    "id": "dental-happy-001",
+    "name": "Standard Appointment Booking",
+    "created_at": 1767447267.0709345,
+    "created_at_human": "2026-01-03T19:04:27.070935",
+    "status": "failed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Certainly, I can help you schedule a dental cleaning. To begin, could you please tell me your full name and date of birth so I can access your patient record?",
+      "Assertion failed: Expected ['available', 'time', 'day'], got 'Certainly, I can help you schedule a dental cleaning. To begin, could you please tell me your full name and date of birth so I can access your patient record?'",
+      "Agent response: Thank you for letting me know your preferred time. To help me check our schedule, could you please tell me your full name and date of birth? This will allow me to look up your patient record.",
+      "Timeout waiting for tool call",
+      "Assertion failed: Expected ['booked', 'confirmed', 'Tuesday'], got 'Thank you for letting me know your preferred time. To help me check our schedule, could you please tell me your full name and date of birth? This will allow me to look up your patient record.'"
+    ],
+    "metrics": {
+      "duration": 27.9611337184906
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Hi, I would like to schedule a dental cleaning for next week.",
+        "user_sent_time": 1767447268.2497163,
+        "user_sent_time_human": "2026-01-03T19:04:28.249716",
+        "ai_first_received_time": 1767447276.9037962,
+        "ai_last_chunk_time": 1767447277.2243397,
+        "ai_transcript": "Certainly, I can help you schedule a dental cleaning. To begin, could you please tell me your full name and date of birth so I can access your patient record?",
+        "ai_first_received_time_human": "2026-01-03T19:04:36.903796",
+        "ai_last_chunk_time_human": "2026-01-03T19:04:37.224340",
+        "latency_ms": 8654.079914093018,
+        "turn_duration_ms": 320.5435276031494
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Tuesday morning around 10 AM works best for me.",
+        "user_sent_time": 1767447277.2506495,
+        "user_sent_time_human": "2026-01-03T19:04:37.250649",
+        "ai_first_received_time": 1767447285.026019,
+        "ai_last_chunk_time": 1767447285.550312,
+        "ai_transcript": "Thank you for letting me know your preferred time. To help me check our schedule, could you please tell me your full name and date of birth? This will allow me to look up your patient record.",
+        "ai_first_received_time_human": "2026-01-03T19:04:45.026019",
+        "ai_last_chunk_time_human": "2026-01-03T19:04:45.550312",
+        "latency_ms": 7775.369644165039,
+        "turn_duration_ms": 524.2929458618164
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Great, thank you.",
+        "user_sent_time": 1767447292.7125976,
+        "user_sent_time_human": "2026-01-03T19:04:52.712598",
+        "ai_first_received_time": null,
+        "ai_last_chunk_time": null,
+        "ai_transcript": ""
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447268.2065737,
+        "timestamp_human": "2026-01-03T19:04:28.206574"
+      },
+      {
+        "role": "user",
+        "message": "Hi, I would like to schedule a dental cleaning for next week.",
+        "timestamp": 1767447268.2497163,
+        "timestamp_human": "2026-01-03T19:04:28.249716"
+      },
+      {
+        "role": "ai",
+        "message": "Certainly, I can help you schedule a dental cleaning. To begin, could you please tell me your full name and date of birth so I can access your patient record?",
+        "timestamp": 1767447277.2243397,
+        "timestamp_human": "2026-01-03T19:04:37.224340"
+      },
+      {
+        "role": "user",
+        "message": "Tuesday morning around 10 AM works best for me.",
+        "timestamp": 1767447277.2506495,
+        "timestamp_human": "2026-01-03T19:04:37.250649"
+      },
+      {
+        "role": "ai",
+        "message": "Thank you for letting me know your preferred time. To help me check our schedule, could you please tell me your full name and date of birth? This will allow me to look up your patient record.",
+        "timestamp": 1767447285.550312,
+        "timestamp_human": "2026-01-03T19:04:45.550312"
+      },
+      {
+        "role": "user",
+        "message": "Great, thank you.",
+        "timestamp": 1767447292.7125976,
+        "timestamp_human": "2026-01-03T19:04:52.712598"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-happy-001_input.wav",
+      "output_audio": "recordings/dental-happy-001_output.wav"
+    }
+  },
+  {
+    "id": "dental-interrupt-002",
+    "name": "User Interrupts Greeting",
+    "created_at": 1767447295.8602784,
+    "created_at_human": "2026-01-03T19:04:55.860278",
+    "status": "passed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Yes, we do have provisions for urgent dental needs. To help me check for the earliest available emergency slot and understand your situation better, could you please tell me your full name and date of birth? Also, could you briefly describe the nature of your emergency?"
+    ],
+    "metrics": {
+      "duration": 14.042958498001099
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "I have a toothache, do you have emergency slots?",
+        "user_sent_time": 1767447296.9256709,
+        "user_sent_time_human": "2026-01-03T19:04:56.925671",
+        "ai_first_received_time": 1767447303.8282926,
+        "ai_last_chunk_time": 1767447304.480011,
+        "ai_transcript": "Yes, we do have provisions for urgent dental needs. To help me check for the earliest available emergency slot and understand your situation better, could you please tell me your full name and date of birth? Also, could you briefly describe the nature of your emergency?",
+        "ai_first_received_time_human": "2026-01-03T19:05:03.828293",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:04.480011",
+        "latency_ms": 6902.621746063232,
+        "turn_duration_ms": 651.7183780670166
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Yes, it really hurts. I can come in now.",
+        "user_sent_time": 1767447304.5260603,
+        "user_sent_time_human": "2026-01-03T19:05:04.526060",
+        "ai_first_received_time": null,
+        "ai_last_chunk_time": null,
+        "ai_transcript": ""
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447296.8906858,
+        "timestamp_human": "2026-01-03T19:04:56.890686"
+      },
+      {
+        "role": "user",
+        "message": "I have a toothache, do you have emergency slots?",
+        "timestamp": 1767447296.9256709,
+        "timestamp_human": "2026-01-03T19:04:56.925671"
+      },
+      {
+        "role": "ai",
+        "message": "Yes, we do have provisions for urgent dental needs. To help me check for the earliest available emergency slot and understand your situation better, could you please tell me your full name and date of birth? Also, could you briefly describe the nature of your emergency?",
+        "timestamp": 1767447304.480011,
+        "timestamp_human": "2026-01-03T19:05:04.480011"
+      },
+      {
+        "role": "user",
+        "message": "Yes, it really hurts. I can come in now.",
+        "timestamp": 1767447304.5260603,
+        "timestamp_human": "2026-01-03T19:05:04.526060"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-interrupt-002_input.wav",
+      "output_audio": "recordings/dental-interrupt-002_output.wav"
+    }
+  },
+  {
+    "id": "dental-overlap-003",
+    "name": "Bidirectional Overlap Correction",
+    "created_at": 1767447310.6896098,
+    "created_at_human": "2026-01-03T19:05:10.689610",
+    "status": "failed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Certainly, I can help you schedule an appointment with Doctor Smith. To begin, could you please tell me your full name and date of birth? This will help me locate your patient record.",
+      "Assertion failed: Expected ['Miller', 'correction', 'checking'], got 'Certainly, I can help you schedule an appointment with Doctor Smith. To begin, could you please tell me your full name and date of birth? This will help me locate your patient record.'"
+    ],
+    "metrics": {
+      "duration": 12.686202049255371
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "I need to book a follow-up with Dr. Smith.",
+        "user_sent_time": 1767447311.7431107,
+        "user_sent_time_human": "2026-01-03T19:05:11.743111",
+        "ai_first_received_time": 1767447317.8722215,
+        "ai_last_chunk_time": 1767447317.8722215,
+        "ai_transcript": "",
+        "ai_first_received_time_human": "2026-01-03T19:05:17.872221",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:17.872221",
+        "latency_ms": 6129.110813140869,
+        "turn_duration_ms": 0.0
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Wait, sorry, I meant Dr. Miller, not Smith.",
+        "user_sent_time": 1767447317.8951497,
+        "user_sent_time_human": "2026-01-03T19:05:17.895150",
+        "ai_first_received_time": 1767447317.8987036,
+        "ai_last_chunk_time": 1767447318.439251,
+        "ai_transcript": "Certainly, I can help you schedule an appointment with Doctor Smith. To begin, could you please tell me your full name and date of birth? This will help me locate your patient record.",
+        "ai_first_received_time_human": "2026-01-03T19:05:17.898704",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:18.439251",
+        "latency_ms": 3.5538673400878906,
+        "turn_duration_ms": 540.5473709106445
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447311.7198312,
+        "timestamp_human": "2026-01-03T19:05:11.719831"
+      },
+      {
+        "role": "user",
+        "message": "I need to book a follow-up with Dr. Smith.",
+        "timestamp": 1767447311.7431107,
+        "timestamp_human": "2026-01-03T19:05:11.743111"
+      },
+      {
+        "role": "user",
+        "message": "Wait, sorry, I meant Dr. Miller, not Smith.",
+        "timestamp": 1767447317.8951497,
+        "timestamp_human": "2026-01-03T19:05:17.895150"
+      },
+      {
+        "role": "ai",
+        "message": "Certainly, I can help you schedule an appointment with Doctor Smith. To begin, could you please tell me your full name and date of birth? This will help me locate your patient record.",
+        "timestamp": 1767447318.439251,
+        "timestamp_human": "2026-01-03T19:05:18.439251"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-overlap-003_input.wav",
+      "output_audio": "recordings/dental-overlap-003_output.wav"
+    }
+  },
+  {
+    "id": "dental-market-004",
+    "name": "Booking from Market",
+    "created_at": 1767447324.1554193,
+    "created_at_human": "2026-01-03T19:05:24.155419",
+    "status": "passed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Thank you! I'm ready to assist you with scheduling your dental appointment. To begin, could you please tell me your full name and the reason for your visit today?"
+    ],
+    "metrics": {
+      "duration": 12.526363134384155
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Hello? I'm calling to reschedule my appointment.",
+        "user_sent_time": 1767447325.2167885,
+        "user_sent_time_human": "2026-01-03T19:05:25.216789",
+        "ai_first_received_time": 1767447332.365637,
+        "ai_last_chunk_time": 1767447332.7593794,
+        "ai_transcript": "Thank you! I'm ready to assist you with scheduling your dental appointment. To begin, could you please tell me your full name and the reason for your visit today?",
+        "ai_first_received_time_human": "2026-01-03T19:05:32.365637",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:32.759379",
+        "latency_ms": 7148.848533630371,
+        "turn_duration_ms": 393.74232292175293
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "It's for John Doe, next Friday.",
+        "user_sent_time": 1767447332.7593794,
+        "user_sent_time_human": "2026-01-03T19:05:32.759379",
+        "ai_first_received_time": null,
+        "ai_last_chunk_time": null,
+        "ai_transcript": ""
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447325.1859736,
+        "timestamp_human": "2026-01-03T19:05:25.185974"
+      },
+      {
+        "role": "user",
+        "message": "Hello? I'm calling to reschedule my appointment.",
+        "timestamp": 1767447325.2167885,
+        "timestamp_human": "2026-01-03T19:05:25.216789"
+      },
+      {
+        "role": "ai",
+        "message": "Thank you! I'm ready to assist you with scheduling your dental appointment. To begin, could you please tell me your full name and the reason for your visit today?",
+        "timestamp": 1767447332.7593794,
+        "timestamp_human": "2026-01-03T19:05:32.759379"
+      },
+      {
+        "role": "user",
+        "message": "It's for John Doe, next Friday.",
+        "timestamp": 1767447332.7593794,
+        "timestamp_human": "2026-01-03T19:05:32.759379"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-market-004_input.wav",
+      "output_audio": "recordings/dental-market-004_output.wav"
+    }
+  },
+  {
+    "id": "dental-traffic-005",
+    "name": "Running Late in Traffic",
+    "created_at": 1767447337.437169,
+    "created_at_human": "2026-01-03T19:05:37.437169",
+    "status": "failed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Thank you for letting us know. Could you please tell me your name and the time of your scheduled appointment so I can inform the dental team? We appreciate you keeping us updated.",
+      "Assertion failed: Expected ['note', 'safe', 'okay'], got 'Thank you for letting us know. Could you please tell me your name and the time of your scheduled appointment so I can inform the dental team? We appreciate you keeping us updated.'"
+    ],
+    "metrics": {
+      "duration": 10.687064170837402
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Hi, I'm stuck in traffic. I might be 10 minutes late.",
+        "user_sent_time": 1767447338.6240373,
+        "user_sent_time_human": "2026-01-03T19:05:38.624037",
+        "ai_first_received_time": 1767447348.1179674,
+        "ai_last_chunk_time": 1767447348.663341,
+        "ai_transcript": "Thank you for letting us know. Could you please tell me your name and the time of your scheduled appointment so I can inform the dental team? We appreciate you keeping us updated.",
+        "ai_first_received_time_human": "2026-01-03T19:05:48.117967",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:48.663341",
+        "latency_ms": 9493.930101394653,
+        "turn_duration_ms": 545.3736782073975
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447338.599763,
+        "timestamp_human": "2026-01-03T19:05:38.599763"
+      },
+      {
+        "role": "user",
+        "message": "Hi, I'm stuck in traffic. I might be 10 minutes late.",
+        "timestamp": 1767447338.6240373,
+        "timestamp_human": "2026-01-03T19:05:38.624037"
+      },
+      {
+        "role": "ai",
+        "message": "Thank you for letting us know. Could you please tell me your name and the time of your scheduled appointment so I can inform the dental team? We appreciate you keeping us updated.",
+        "timestamp": 1767447348.663341,
+        "timestamp_human": "2026-01-03T19:05:48.663341"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-traffic-005_input.wav",
+      "output_audio": "recordings/dental-traffic-005_output.wav"
+    }
+  },
+  {
+    "id": "dental-construction-006",
+    "name": "Construction Site Inquiry",
+    "created_at": 1767447348.9679644,
+    "created_at_human": "2026-01-03T19:05:48.967964",
+    "status": "passed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Understanding your dental insurance is important for your visit. While I can help you schedule your appointment, our front desk team can provide detailed information about your specific coverage and how it applies to our services.\n\nTo begin scheduling, could you please tell me your full name and date of birth? This will help me access your patient record or create a new one for you."
+    ],
+    "metrics": {
+      "duration": 14.406171798706055
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "DO YOU ACCEPT DELTA DENTAL INSURANCE?",
+        "user_sent_time": 1767447350.0229588,
+        "user_sent_time_human": "2026-01-03T19:05:50.022959",
+        "ai_first_received_time": 1767447357.2696471,
+        "ai_last_chunk_time": 1767447358.4173794,
+        "ai_transcript": "Understanding your dental insurance is important for your visit. While I can help you schedule your appointment, our front desk team can provide detailed information about your specific coverage and how it applies to our services.\n\nTo begin scheduling, could you please tell me your full name and date of birth? This will help me access your patient record or create a new one for you.",
+        "ai_first_received_time_human": "2026-01-03T19:05:57.269647",
+        "ai_last_chunk_time_human": "2026-01-03T19:05:58.417379",
+        "latency_ms": 7246.688365936279,
+        "turn_duration_ms": 1147.7322578430176
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "SORRY IT IS LOUD HERE. DID YOU SAY YES?",
+        "user_sent_time": 1767447358.4382288,
+        "user_sent_time_human": "2026-01-03T19:05:58.438229",
+        "ai_first_received_time": null,
+        "ai_last_chunk_time": null,
+        "ai_transcript": ""
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447349.9840732,
+        "timestamp_human": "2026-01-03T19:05:49.984073"
+      },
+      {
+        "role": "user",
+        "message": "DO YOU ACCEPT DELTA DENTAL INSURANCE?",
+        "timestamp": 1767447350.0229588,
+        "timestamp_human": "2026-01-03T19:05:50.022959"
+      },
+      {
+        "role": "ai",
+        "message": "Understanding your dental insurance is important for your visit. While I can help you schedule your appointment, our front desk team can provide detailed information about your specific coverage and how it applies to our services.\n\nTo begin scheduling, could you please tell me your full name and date of birth? This will help me access your patient record or create a new one for you.",
+        "timestamp": 1767447358.4168353,
+        "timestamp_human": "2026-01-03T19:05:58.416835"
+      },
+      {
+        "role": "user",
+        "message": "SORRY IT IS LOUD HERE. DID YOU SAY YES?",
+        "timestamp": 1767447358.4382288,
+        "timestamp_human": "2026-01-03T19:05:58.438229"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-construction-006_input.wav",
+      "output_audio": "recordings/dental-construction-006_output.wav"
+    }
+  },
+  {
+    "id": "dental-continuous-office-007",
+    "name": "Continuous Office Noise",
+    "created_at": 1767447364.424244,
+    "created_at_human": "2026-01-03T19:06:04.424244",
+    "status": "failed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: Certainly, I can help you schedule a whitening session for your boss. To begin, could you please provide your boss's full name and date of birth? This will help me locate their patient record or create a new one if they are new to our practice.",
+      "Agent response: I can check that for you. To help me find the best time, could you please tell me your boss's full name and date of birth? This will allow me to access their patient file and see our availability.",
+      "Timeout waiting for tool call"
+    ],
+    "metrics": {
+      "duration": 25.1274094581604
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Hi, this is Sarah calling on behalf of my boss to book a whitening session.",
+        "user_sent_time": 1767447365.5271065,
+        "user_sent_time_human": "2026-01-03T19:06:05.527107",
+        "ai_first_received_time": 1767447374.2171364,
+        "ai_last_chunk_time": 1767447374.972218,
+        "ai_transcript": "Certainly, I can help you schedule a whitening session for your boss. To begin, could you please provide your boss's full name and date of birth? This will help me locate their patient record or create a new one if they are new to our practice.",
+        "ai_first_received_time_human": "2026-01-03T19:06:14.217136",
+        "ai_last_chunk_time_human": "2026-01-03T19:06:14.972218",
+        "latency_ms": 8690.029859542847,
+        "turn_duration_ms": 755.0816535949707
+      },
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Is there anything available this Friday afternoon?",
+        "user_sent_time": 1767447374.972218,
+        "user_sent_time_human": "2026-01-03T19:06:14.972218",
+        "ai_first_received_time": 1767447380.791303,
+        "ai_last_chunk_time": 1767447381.35475,
+        "ai_transcript": "I can check that for you. To help me find the best time, could you please tell me your boss's full name and date of birth? This will allow me to access their patient file and see our availability.",
+        "ai_first_received_time_human": "2026-01-03T19:06:20.791303",
+        "ai_last_chunk_time_human": "2026-01-03T19:06:21.354750",
+        "latency_ms": 5819.084882736206,
+        "turn_duration_ms": 563.4469985961914
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447365.495258,
+        "timestamp_human": "2026-01-03T19:06:05.495258"
+      },
+      {
+        "role": "user",
+        "message": "Hi, this is Sarah calling on behalf of my boss to book a whitening session.",
+        "timestamp": 1767447365.5271065,
+        "timestamp_human": "2026-01-03T19:06:05.527107"
+      },
+      {
+        "role": "ai",
+        "message": "Certainly, I can help you schedule a whitening session for your boss. To begin, could you please provide your boss's full name and date of birth? This will help me locate their patient record or create a new one if they are new to our practice.",
+        "timestamp": 1767447374.972218,
+        "timestamp_human": "2026-01-03T19:06:14.972218"
+      },
+      {
+        "role": "user",
+        "message": "Is there anything available this Friday afternoon?",
+        "timestamp": 1767447374.972218,
+        "timestamp_human": "2026-01-03T19:06:14.972218"
+      },
+      {
+        "role": "ai",
+        "message": "I can check that for you. To help me find the best time, could you please tell me your boss's full name and date of birth? This will allow me to access their patient file and see our availability.",
+        "timestamp": 1767447381.35475,
+        "timestamp_human": "2026-01-03T19:06:21.354750"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-continuous-office-007_input.wav",
+      "output_audio": "recordings/dental-continuous-office-007_output.wav"
+    }
+  },
+  {
+    "id": "dental-silence-008",
+    "name": "Initial Silence",
+    "created_at": 1767447390.3550599,
+    "created_at_human": "2026-01-03T19:06:30.355060",
+    "status": "passed",
+    "logs": [
+      "Agent response: Hi there! I can help you book your next dental appointment.",
+      "Agent response: No problem at all! I'm ready to help you schedule your appointment. To start, could you please tell me your full name and date of birth? This will help me find your patient record or create a new one if you're new to our practice."
+    ],
+    "metrics": {
+      "duration": 19.736230850219727
+    },
+    "conversation_turns": [
+      {
+        "step_action": "play_audio",
+        "user_transcript": "Oh, sorry, I was on mute. I'd like to make an appointment.",
+        "user_sent_time": 1767447397.7504978,
+        "user_sent_time_human": "2026-01-03T19:06:37.750498",
+        "ai_first_received_time": 1767447409.9283214,
+        "ai_last_chunk_time": 1767447410.588577,
+        "ai_transcript": "No problem at all! I'm ready to help you schedule your appointment. To start, could you please tell me your full name and date of birth? This will help me find your patient record or create a new one if you're new to our practice.",
+        "ai_first_received_time_human": "2026-01-03T19:06:49.928321",
+        "ai_last_chunk_time_human": "2026-01-03T19:06:50.588577",
+        "latency_ms": 12177.823543548584,
+        "turn_duration_ms": 660.2556705474854
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "ai",
+        "message": "Hi there! I can help you book your next dental appointment.",
+        "timestamp": 1767447391.492067,
+        "timestamp_human": "2026-01-03T19:06:31.492067"
+      },
+      {
+        "role": "user",
+        "message": "Oh, sorry, I was on mute. I'd like to make an appointment.",
+        "timestamp": 1767447397.7504978,
+        "timestamp_human": "2026-01-03T19:06:37.750498"
+      },
+      {
+        "role": "ai",
+        "message": "No problem at all! I'm ready to help you schedule your appointment. To start, could you please tell me your full name and date of birth? This will help me find your patient record or create a new one if you're new to our practice.",
+        "timestamp": 1767447410.588577,
+        "timestamp_human": "2026-01-03T19:06:50.588577"
+      }
+    ],
+    "artifacts": {
+      "input_audio": "recordings/dental-silence-008_input.wav",
+      "output_audio": "recordings/dental-silence-008_output.wav"
+    }
+  }
+]

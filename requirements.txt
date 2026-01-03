@@ -1,0 +1,9 @@
+websockets
+aiohttp
+numpy
+scipy
+pydub
+requests
+python-dotenv
+gTTS
+google-genai
